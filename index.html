@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Épreuves Pratiques STI2D — SIN — Corrections</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:     #070c14;
+    --surf1:  #0d1520;
+    --surf2:  #131d2e;
+    --surf3:  #1a2740;
+    --border: #1f3047;
+    --border2:#284060;
+    --text:   #f0f4f9;
+    --text2:  #c8d6e8;
+    --muted:  #6b8299;
+    --green:  #4ade80;
+    --red:    #f87171;
+    --accent: #fbbf24;
+    --sin03: #fbbf24;
+    --sin07: #fb7185;
+    --sin12: #34d399;
+    --sin20: #a78bfa;
+    --sin31: #60a5fa;
+    /* legacy aliases */
+    --surface: var(--surf1);
+    --surface2: var(--surf2);
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { font-size: 16px; scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.65;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    padding: 56px 64px 48px;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    background: linear-gradient(160deg, #0d1a2e 0%, var(--bg) 60%);
+  }
+  header::before {
+    content: '';
+    position: absolute; top: -120px; right: -60px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(251,191,36,.11) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  header::after {
+    content: '';
+    position: absolute; bottom: -80px; left: 40%;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(96,165,250,.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid rgba(251,191,36,.4);
+    background: rgba(251,191,36,.06);
+    padding: 5px 14px; border-radius: 4px; margin-bottom: 22px;
+  }
+  .corr-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--green); border: 1px solid rgba(74,222,128,.35);
+    background: rgba(74,222,128,.06);
+    padding: 5px 14px; border-radius: 4px;
+    margin-bottom: 22px; margin-left: 10px;
+  }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1.08; font-weight: 400;
+    color: var(--text); margin-bottom: 14px;
+    letter-spacing: -.01em;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .subtitle {
+    font-size: 15px; font-weight: 400;
+    color: var(--text2); max-width: 600px; line-height: 1.7;
+  }
+
+  /* NAV */
+  .index {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; gap: 8px; flex-wrap: wrap;
+    padding: 14px 64px;
+    background: rgba(7,12,20,.93);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .index a {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500;
+    text-decoration: none; padding: 6px 16px;
+    border-radius: 20px; border: 1px solid transparent;
+    transition: all .2s ease; letter-spacing: .04em;
+  }
+  .index a:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 10%, transparent); }
+  .idx-03 { color: var(--sin03); } .idx-07 { color: var(--sin07); }
+  .idx-12 { color: var(--sin12); } .idx-20 { color: var(--sin20); }
+  .idx-31 { color: var(--sin31); }
+
+  /* MAIN */
+  main { padding: 48px 64px 80px; max-width: 1160px; }
+
+  /* CARD */
+  .tp-card {
+    margin-bottom: 56px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--card-color);
+    border-radius: 14px; overflow: hidden;
+    opacity: 0; transform: translateY(18px);
+    animation: fadeUp .5s ease forwards;
+    transition: box-shadow .3s;
+  }
+  .tp-card:hover {
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--card-color) 22%, transparent),
+                0 10px 40px rgba(0,0,0,.45);
+  }
+  .tp-card:nth-child(1){animation-delay:.08s}.tp-card:nth-child(2){animation-delay:.16s}
+  .tp-card:nth-child(3){animation-delay:.24s}.tp-card:nth-child(4){animation-delay:.32s}
+  .tp-card:nth-child(5){animation-delay:.40s}
+  @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+
+  .tp-header {
+    display: grid; grid-template-columns: auto 1fr;
+    gap: 20px; align-items: center;
+    padding: 24px 28px; border-bottom: 1px solid var(--border);
+    background: linear-gradient(100deg,
+      color-mix(in srgb, var(--card-color) 8%, var(--surf1)) 0%,
+      var(--surf1) 100%);
+  }
+  .tp-code {
+    font-family: 'JetBrains Mono', monospace; font-size: 1.25rem; font-weight: 600;
+    padding: 10px 18px; border-radius: 8px;
+    background: color-mix(in srgb, var(--card-color) 16%, transparent);
+    color: var(--card-color);
+    border: 1px solid color-mix(in srgb, var(--card-color) 35%, transparent);
+    letter-spacing: .06em; white-space: nowrap;
+  }
+  .tp-meta h2 {
+    font-family: 'DM Serif Display', serif; font-size: 1.5rem;
+    font-weight: 400; color: var(--text); margin-bottom: 6px; letter-spacing: -.01em;
+  }
+  .tp-meta p { color: var(--text2); font-size: 14.5px; line-height: 1.6; max-width: 580px; }
+  .source-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 500;
+    padding: 3px 10px; border-radius: 4px; margin-top: 10px;
+    letter-spacing: .07em; text-transform: uppercase;
+  }
+  .source-doc { background: rgba(74,222,128,.1); color: var(--green); border: 1px solid rgba(74,222,128,.3); }
+  .source-ai  { background: rgba(251,191,36,.08); color: var(--accent); border: 1px solid rgba(251,191,36,.28); }
+
+  /* BODY */
+  .tp-body { padding: 28px 28px 32px; }
+  .part { margin-bottom: 34px; }
+  .part-label {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--card-color);
+    background: color-mix(in srgb, var(--card-color) 11%, transparent);
+    border: 1px solid color-mix(in srgb, var(--card-color) 28%, transparent);
+    padding: 5px 14px; border-radius: 6px; margin-bottom: 16px;
+  }
+  .part-label::before { content: '▸'; font-size: 10px; }
+  .part h3 { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+
+  /* QA ITEMS */
+  .qa-item { margin-bottom: 10px; }
+  .qa-question {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--surf2); border: 1px solid var(--border);
+    border-radius: 8px 8px 0 0; padding: 13px 18px;
+    cursor: pointer; user-select: none;
+    transition: background .18s, border-color .18s;
+  }
+  .qa-question:hover { background: var(--surf3); border-color: var(--border2); }
+  .qa-question.open {
+    background: color-mix(in srgb, var(--card-color) 7%, var(--surf2));
+    border-color: color-mix(in srgb, var(--card-color) 45%, transparent);
+    border-bottom-color: transparent;
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    color: var(--card-color);
+    background: color-mix(in srgb, var(--card-color) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--card-color) 30%, transparent);
+    padding: 2px 9px; border-radius: 5px;
+    flex-shrink: 0; margin-top: 2px; white-space: nowrap;
+  }
+  .q-text { font-size: 14.5px; font-weight: 400; color: var(--text2); line-height: 1.6; flex: 1; }
+  .q-text .q-verb { font-weight: 700; color: var(--text); }
+  .q-arrow {
+    font-size: 10px; color: var(--muted); flex-shrink: 0;
+    margin-top: 5px; transition: transform .25s ease;
+  }
+  .qa-question.open .q-arrow { transform: rotate(180deg); color: var(--card-color); }
+
+  /* ANSWER PANEL */
+  .qa-answer {
+    max-height: 0; overflow: hidden;
+    transition: max-height .4s cubic-bezier(.4,0,.2,1);
+    background: color-mix(in srgb, var(--card-color) 4%, var(--surf1));
+    border: 1px solid color-mix(in srgb, var(--card-color) 30%, transparent);
+    border-top: none; border-radius: 0 0 8px 8px;
+  }
+  .qa-answer.open { max-height: 1200px; }
+  .qa-answer-inner { padding: 18px 22px 20px; }
+  .ans-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--card-color); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .ans-label::after { content: ''; flex: 1; height: 1px; background: color-mix(in srgb, var(--card-color) 22%, transparent); }
+
+  .ans-text { font-size: 14.5px; font-weight: 400; color: var(--text2); line-height: 1.75; }
+  .ans-text p { margin-bottom: 8px; }
+  .ans-text p:last-child { margin-bottom: 0; }
+  .ans-text strong { color: var(--text); font-weight: 600; }
+  .ans-text ul, .ans-text ol { padding-left: 22px; }
+  .ans-text li { margin-bottom: 7px; }
+  .ans-text code {
+    font-family: 'JetBrains Mono', monospace; font-size: 13px;
+    background: rgba(255,255,255,.06); border: 1px solid var(--border2);
+    padding: 1px 6px; border-radius: 4px; color: #93c5fd;
+  }
+
+  /* CODE BLOCKS */
+  .ans-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px; line-height: 1.75;
+    background: #040810;
+    border: 1px solid var(--border2);
+    border-left: 3px solid var(--card-color);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px; margin-top: 12px;
+    white-space: pre; color: #93c5fd;
+    overflow-x: auto; tab-size: 2;
+  }
+  .ans-code .kw  { color: #f472b6; font-weight: 500; }
+  .ans-code .num { color: #fb923c; }
+  .ans-code .cmt { color: #4d6578; font-style: italic; }
+  .ans-code .str { color: #86efac; }
+  .ans-code .fn  { color: #fde047; }
+
+  /* TABLES (inline style override → class) */
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  thead tr { background: color-mix(in srgb, var(--card-color) 14%, var(--surf3)); }
+  th {
+    padding: 10px 14px; text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--card-color); border: 1px solid var(--border2);
+  }
+  th:first-child { text-align: left; }
+  td {
+    padding: 9px 14px; border: 1px solid var(--border);
+    color: var(--text); font-weight: 500; text-align: center;
+    background: var(--surf2);
+  }
+  td:first-child { text-align: left; color: var(--text2); background: var(--surf3); }
+  tbody tr:hover td { background: var(--surf3); }
+  .check { color: var(--green); font-weight: 700; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 22px 64px;
+    background: var(--surf1);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  footer span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px; color: var(--muted); letter-spacing: .04em;
+  }
+
+  /* FLOWCHART */
+  .flowchart-section {
+    padding: 24px 28px 28px;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--card-color) 3%, var(--bg));
+  }
+  .flowchart-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: .13em; text-transform: uppercase;
+    color: var(--card-color); margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .flowchart-title::before { content: '◈'; font-size: 12px; }
+  .flowchart-title::after { content: ''; flex: 1; height: 1px; background: color-mix(in srgb, var(--card-color) 22%, transparent); }
+  .flowchart-wrap { overflow-x: auto; }
+  .flowchart-wrap svg { display: block; margin: 0 auto; max-width: 100%; }
+
+  @media (max-width: 768px) {
+    header, main, footer { padding-left: 20px; padding-right: 20px; }
+    .index { padding: 12px 20px; }
+    .tp-header { grid-template-columns: 1fr; gap: 12px; }
+    .tp-body, .flowchart-section { padding: 18px 16px; }
+    .ans-code { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Baccalauréat Technologique STI2D · 2I2D · SIN</div>
+  <div class="corr-badge">✓ Correction complète</div>
+  <h1>Épreuves Pratiques <em>SIN</em></h1>
+  <p class="subtitle">Cliquez sur chaque question pour afficher la réponse. Les corrections issues des documents fournis sont indiquées <span style="color:var(--green)">en vert</span>, les réponses rédigées par IA <span style="color:var(--accent)">en orange</span>.</p>
+</header>
+
+<nav class="index">
+  <a href="#sin03" class="idx-03">SIN03 — Serrure faciale</a>
+  <a href="#sin07" class="idx-07">SIN07 — Radar de recul</a>
+  <a href="#sin12" class="idx-12">SIN12 — Éclairage intelligent</a>
+  <a href="#sin20" class="idx-20">SIN20 — Parking intelligent</a>
+  <a href="#sin31" class="idx-31">SIN31 — Candélabre public</a>
+</nav>
+
+<main>
+
+<!-- ══════════ SIN03 ══════════ -->
+<article class="tp-card" id="sin03" style="--card-color:var(--sin03)">
+  <div class="tp-header">
+    <div class="tp-code">SIN03</div>
+    <div class="tp-meta">
+      <h2>Serrure à reconnaissance faciale</h2>
+      <p>Identifier un usager et lui permettre l'accès au bâtiment, même en cas de coupure secteur.</p>
+      <span class="source-tag source-ai">Réponses rédigées — IA</span>
+    </div>
+  </div>
+
+  <!-- ── ORGANIGRAMME SIN03 ── -->
+  <div class="flowchart-section">
+    <div class="flowchart-title">Organigramme de fonctionnement</div>
+    <div class="flowchart-wrap">
+<svg viewBox="0 0 520 490" xmlns="http://www.w3.org/2000/svg" width="520" style="font-family:'Outfit',sans-serif">
+<defs>
+  <marker id="a03" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#e6a817"/></marker>
+</defs>
+<!-- START -->
+<rect x="185" y="12" width="150" height="34" rx="17" fill="rgba(230,168,23,.18)" stroke="#e6a817" stroke-width="1.5"/>
+<text x="260" y="34" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="600">Début</text>
+<!-- arr -->
+<line x1="260" y1="46" x2="260" y2="70" stroke="#e6a817" stroke-width="1.5" marker-end="url(#a03)"/>
+<!-- Capturer -->
+<rect x="150" y="70" width="220" height="36" rx="5" fill="rgba(230,168,23,.08)" stroke="#e6a817" stroke-width="1.5"/>
+<text x="260" y="93" text-anchor="middle" fill="#e6edf3" font-size="12">Capturer image du visage</text>
+<!-- arr -->
+<line x1="260" y1="106" x2="260" y2="130" stroke="#e6a817" stroke-width="1.5" marker-end="url(#a03)"/>
+<!-- Analyse IA -->
+<rect x="150" y="130" width="220" height="36" rx="5" fill="rgba(230,168,23,.08)" stroke="#e6a817" stroke-width="1.5"/>
+<text x="260" y="153" text-anchor="middle" fill="#e6edf3" font-size="12">Analyse IA du visage</text>
+<!-- arr -->
+<line x1="260" y1="166" x2="260" y2="192" stroke="#e6a817" stroke-width="1.5" marker-end="url(#a03)"/>
+<!-- Diamond ID reconnu? -->
+<polygon points="260,192 370,228 260,264 150,228" fill="rgba(230,168,23,.13)" stroke="#e6a817" stroke-width="1.5"/>
+<text x="260" y="224" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="500">ID reconnu ?</text>
+<text x="260" y="240" text-anchor="middle" fill="#e6a817" font-size="10">(ID1, ID2 ou ID3)</text>
+<!-- Non → right -->
+<line x1="370" y1="228" x2="435" y2="228" stroke="#e6a817" stroke-width="1.5" marker-end="url(#a03)"/>
+<text x="380" y="220" fill="#e6a817" font-size="11">Non</text>
+<rect x="435" y="210" width="76" height="36" rx="5" fill="rgba(224,92,92,.15)" stroke="#e05c5c" stroke-width="1.5"/>
+<text x="473" y="231" text-anchor="middle" fill="#e05c5c" font-size="11">Refus</text>
+<text x="473" y="244" text-anchor="middle" fill="#e05c5c" font-size="11">accès</text>
+<!-- Oui → down -->
+<text x="248" y="280" fill="#e6a817" font-size="11">Oui</text>
+<line x1="260" y1="264" x2="260" y2="290" stroke="#e6a817" stroke-width="1.5" marker-end="url(#a03)"/>
+<!-- Ouvrir serrure -->
+<rect x="150" y="290" width="220" height="36" rx="5" fill="rgba(230,168,23,.08)" stroke="#e6a817" stroke-width="1.5"/>
+<text x="260" y="313" text-anchor="middle" fill="#e6edf3" font-size="12">Ouvrir la serrure</text>
+<!-- arr -->
+<line x1="260" y1="326" x2="260" y2="350" stroke="#e6a817" stroke-width="1.5" marker-end="url(#a03)"/>
+<!-- Attendre 3s -->
+<rect x="150" y="350" width="220" height="36" rx="5" fill="rgba(230,168,23,.08)" stroke="#e6a817" stroke-width="1.5"/>
+<text x="260" y="369" text-anchor="middle" fill="#e6edf3" font-size="12">Maintien 3 s</text>
+<text x="260" y="382" text-anchor="middle" fill="#e6edf3" font-size="11">→ Fermer la serrure</text>
+<!-- arr -->
+<line x1="260" y1="386" x2="260" y2="410" stroke="#e6a817" stroke-width="1.5" marker-end="url(#a03)"/>
+<!-- Vérifier batterie -->
+<rect x="150" y="410" width="220" height="36" rx="5" fill="rgba(230,168,23,.08)" stroke="#e6a817" stroke-width="1.5"/>
+<text x="260" y="429" text-anchor="middle" fill="#e6edf3" font-size="12">Afficher état batterie (LED)</text>
+<!-- arr -->
+<line x1="260" y1="446" x2="260" y2="464" stroke="#e6a817" stroke-width="1.5" marker-end="url(#a03)"/>
+<!-- END -->
+<rect x="185" y="464" width="150" height="32" rx="16" fill="rgba(230,168,23,.18)" stroke="#e6a817" stroke-width="1.5"/>
+<text x="260" y="485" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="600">Fin / Retour</text>
+</svg>
+    </div>
+  </div>
+
+  <div class="tp-body">
+
+    <div class="part">
+      <div class="part-label">Partie 1 — Découverte du produit</div>
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q1</span>
+          <span class="q-text"><span class="q-verb">Citer</span> deux avantages de la reconnaissance faciale par rapport à d'autres technologies.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse</div>
+          <div class="ans-text">
+            <ul>
+              <li><strong>Sans contact physique</strong> : l'utilisateur n'a rien à présenter ni à toucher — contrairement à une clé ou un badge — ce qui est plus hygiénique et plus rapide.</li>
+              <li><strong>Difficile à falsifier</strong> : le visage est biométrique et personnel, contrairement à un badge qui peut être perdu, volé ou dupliqué.</li>
+            </ul>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q2</span>
+          <span class="q-text"><span class="q-verb">Indiquer</span> si la résolution de la caméra permet d'identifier un visage. <span class="q-verb">Justifier</span> avec la formule définition = résolution × dimension.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse</div>
+          <div class="ans-text">
+            <p>D'après le dossier ressources, la caméra a une résolution de <strong>96 pixels/pouce</strong> et l'image du visage occupe environ <strong>1,5 pouce</strong> (~ 3,8 cm).</p>
+            <p>Définition = 96 × 1,5 = <strong>144 pixels</strong> pour représenter un visage.</p>
+            <p>Ce nombre est supérieur au minimum requis (généralement 100 pixels) pour identifier un visage de façon fiable. <strong>La résolution est donc suffisante.</strong></p>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="part">
+      <div class="part-label">Partie 2 — Conception</div>
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q1</span>
+          <span class="q-text"><span class="q-verb">Compléter</span> l'extrait de programme pour commander l'activation de la serrure.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse — Extrait de code</div>
+          <div class="ans-code"><span class="kw">if</span> (id_reconnu == <span class="num">1</span> || id_reconnu == <span class="num">2</span>) {
+  <span class="cmt">// Visage autorisé → ouvrir la serrure</span>
+  digitalWrite(PIN_SERRURE, HIGH);
+  delay(<span class="num">3000</span>);  <span class="cmt">// Maintien 3 secondes</span>
+  digitalWrite(PIN_SERRURE, LOW);
+} <span class="kw">else</span> {
+  <span class="cmt">// Visage non reconnu → refus</span>
+  digitalWrite(PIN_SERRURE, LOW);
+}</div>
+        </div></div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q2</span>
+          <span class="q-text"><span class="q-verb">Compléter</span> le câblage des deux LED témoins (résistances 150 Ω) sur le schéma structurel.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse</div>
+          <div class="ans-text">
+            <p>À partir du programme fourni, les deux LED sont déclarées sur des broches numériques du microcontrôleur (ex. broches 5 et 6).</p>
+            <ul>
+              <li>LED1 (batterie OK) : broche → résistance 150 Ω → anode LED → cathode → GND.</li>
+              <li>LED2 (batterie faible) : même montage sur la seconde broche.</li>
+            </ul>
+            <p>Les résistances de 150 Ω limitent le courant à environ <strong>20 mA</strong> (sous 5V, avec Vled ≈ 2V → I = (5−2)/150 ≈ 20 mA).</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q3</span>
+          <span class="q-text"><span class="q-verb">Compléter</span> et compiler le programme final "Serrure_reco_faciale".</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse</div>
+          <div class="ans-text">
+            <p>Le programme final combine : lecture tension batterie (analogRead), comparaison avec seuil N, allumage LED correspondante, et gestion de la serrure par reconnaissance. La compilation doit renvoyer 0 erreur. Sauvegarder sous <code>Serrure_reco_faciale.ino</code>.</p>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="part">
+      <div class="part-label">Partie 3 — Simulation</div>
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q1–Q4</span>
+          <span class="q-text"><span class="q-verb">Câbler</span>, paramétrer, calculer N, simuler autour du seuil et <span class="q-verb">interpréter</span>.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse</div>
+          <div class="ans-text">
+            <p><strong>Calcul de N :</strong> Sur un Arduino Uno, le CAN est sur 10 bits (0–1023) avec Vref = 5 V.</p>
+            <p>Si U<sub>batt_seuil</sub> = 3,5 V après pont diviseur → V<sub>in</sub> ≈ 3,5 × (R2/(R1+R2)). Pour un diviseur 2:1 → V<sub>in</sub> ≈ 1,75 V.</p>
+            <p><strong>N = (Vin / 5) × 1023 = (1,75 / 5) × 1023 ≈ 358</strong></p>
+            <p><strong>Interprétation :</strong> Quand U<sub>batt</sub> &gt; seuil → LED verte allumée (batterie OK). Quand U<sub>batt</sub> &lt; seuil → LED rouge allumée (batterie faible). La simulation valide le fonctionnement attendu.</p>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="part">
+      <div class="part-label">Partie 4 — Expérimentation</div>
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q1–Q4</span>
+          <span class="q-text">Apprentissage IA, modification programme, test, et <span class="q-verb">conclure</span>.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse</div>
+          <div class="ans-text">
+            <p><strong>Modification pour ID3 (Gabin) :</strong></p>
+            <div class="ans-code"><span class="kw">if</span> (id_reconnu == <span class="num">1</span> || id_reconnu == <span class="num">2</span> || id_reconnu == <span class="num">3</span>) {
+  digitalWrite(PIN_SERRURE, HIGH);
+  delay(<span class="num">3000</span>);
+  digitalWrite(PIN_SERRURE, LOW);
+}</div>
+            <p><strong>Conclusion :</strong> La solution répond à la problématique : l'accès est accordé uniquement aux visages autorisés (ID1, ID2, ID3), même en cas de coupure secteur grâce à la batterie de secours. Le témoin de charge informe l'utilisateur de l'état de la batterie.</p>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<!-- ══════════ SIN07 ══════════ -->
+<article class="tp-card" id="sin07" style="--card-color:var(--sin07)">
+  <div class="tp-header">
+    <div class="tp-code">SIN07</div>
+    <div class="tp-meta">
+      <h2>Radar de recul</h2>
+      <p>Améliorer un radar de recul en intégrant une signalisation visuelle (3 LED) de la distance mesurée.</p>
+      <span class="source-tag source-doc">✓ Correction officielle</span>
+    </div>
+  </div>
+
+  <!-- ── ORGANIGRAMME SIN07 ── -->
+  <div class="flowchart-section">
+    <div class="flowchart-title">Organigramme de fonctionnement</div>
+    <div class="flowchart-wrap">
+<svg viewBox="0 0 570 530" xmlns="http://www.w3.org/2000/svg" width="570" style="font-family:'Outfit',sans-serif">
+<defs>
+  <marker id="a07" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#e05c5c"/></marker>
+</defs>
+<!-- START -->
+<rect x="175" y="12" width="160" height="34" rx="17" fill="rgba(224,92,92,.18)" stroke="#e05c5c" stroke-width="1.5"/>
+<text x="255" y="34" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="600">Début boucle</text>
+<!-- arr -->
+<line x1="255" y1="46" x2="255" y2="70" stroke="#e05c5c" stroke-width="1.5" marker-end="url(#a07)"/>
+<!-- Mesurer distance -->
+<rect x="140" y="70" width="230" height="36" rx="5" fill="rgba(224,92,92,.08)" stroke="#e05c5c" stroke-width="1.5"/>
+<text x="255" y="89" text-anchor="middle" fill="#e6edf3" font-size="12">Mesurer distance</text>
+<text x="255" y="102" text-anchor="middle" fill="#e6edf3" font-size="11">avec capteur à ultrason</text>
+<!-- arr -->
+<line x1="255" y1="106" x2="255" y2="132" stroke="#e05c5c" stroke-width="1.5" marker-end="url(#a07)"/>
+
+<!-- Diamond 1: dist ≥ 100 ? -->
+<polygon points="255,132 360,165 255,198 150,165" fill="rgba(224,92,92,.13)" stroke="#e05c5c" stroke-width="1.5"/>
+<text x="255" y="161" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="500">dist ≥ 100 cm ?</text>
+<!-- Oui right -->
+<line x1="360" y1="165" x2="400" y2="165" stroke="#e05c5c" stroke-width="1.5" marker-end="url(#a07)"/>
+<text x="370" y="158" fill="#e05c5c" font-size="11">Oui</text>
+<rect x="400" y="147" width="115" height="36" rx="5" fill="rgba(224,92,92,.08)" stroke="#e05c5c" stroke-width="1.5"/>
+<text x="457" y="166" text-anchor="middle" fill="#8b949e" font-size="12">Aucune LED</text>
+<text x="457" y="179" text-anchor="middle" fill="#8b949e" font-size="10">toutes éteintes</text>
+<!-- Non down -->
+<text x="243" y="214" fill="#e05c5c" font-size="11">Non</text>
+<line x1="255" y1="198" x2="255" y2="224" stroke="#e05c5c" stroke-width="1.5" marker-end="url(#a07)"/>
+
+<!-- Diamond 2: dist ≥ 50 ? -->
+<polygon points="255,224 360,257 255,290 150,257" fill="rgba(224,92,92,.13)" stroke="#e05c5c" stroke-width="1.5"/>
+<text x="255" y="253" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="500">dist ≥ 50 cm ?</text>
+<!-- Oui right -->
+<line x1="360" y1="257" x2="400" y2="257" stroke="#e05c5c" stroke-width="1.5" marker-end="url(#a07)"/>
+<text x="370" y="250" fill="#e05c5c" font-size="11">Oui</text>
+<rect x="400" y="239" width="115" height="36" rx="5" fill="rgba(63,181,88,.08)" stroke="#3fb950" stroke-width="1.5"/>
+<text x="457" y="258" text-anchor="middle" fill="#3fb950" font-size="12">● LED verte</text>
+<text x="457" y="271" text-anchor="middle" fill="#8b949e" font-size="10">seule</text>
+<!-- Non down -->
+<text x="243" y="307" fill="#e05c5c" font-size="11">Non</text>
+<line x1="255" y1="290" x2="255" y2="316" stroke="#e05c5c" stroke-width="1.5" marker-end="url(#a07)"/>
+
+<!-- Diamond 3: dist ≥ 20 ? -->
+<polygon points="255,316 360,349 255,382 150,349" fill="rgba(224,92,92,.13)" stroke="#e05c5c" stroke-width="1.5"/>
+<text x="255" y="345" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="500">dist ≥ 20 cm ?</text>
+<!-- Oui right -->
+<line x1="360" y1="349" x2="400" y2="349" stroke="#e05c5c" stroke-width="1.5" marker-end="url(#a07)"/>
+<text x="370" y="342" fill="#e05c5c" font-size="11">Oui</text>
+<rect x="400" y="331" width="115" height="36" rx="5" fill="rgba(63,181,88,.08)" stroke="#3fb950" stroke-width="1.5"/>
+<text x="457" y="349" text-anchor="middle" fill="#3fb950" font-size="12">● LED verte</text>
+<text x="457" y="362" text-anchor="middle" fill="#e6a817" font-size="12">● LED orange</text>
+<!-- Non down -->
+<text x="243" y="398" fill="#e05c5c" font-size="11">Non</text>
+<line x1="255" y1="382" x2="255" y2="408" stroke="#e05c5c" stroke-width="1.5" marker-end="url(#a07)"/>
+
+<!-- LED V+O+R -->
+<rect x="140" y="408" width="230" height="42" rx="5" fill="rgba(224,92,92,.12)" stroke="#e05c5c" stroke-width="1.5"/>
+<text x="255" y="425" text-anchor="middle" fill="#3fb950" font-size="12">● LED verte  <tspan fill="#e6a817">● LED orange</tspan></text>
+<text x="255" y="442" text-anchor="middle" fill="#e05c5c" font-size="12">● LED rouge</text>
+<!-- arr -->
+<line x1="255" y1="450" x2="255" y2="470" stroke="#e05c5c" stroke-width="1.5" marker-end="url(#a07)"/>
+<!-- END -->
+<rect x="175" y="470" width="160" height="32" rx="16" fill="rgba(224,92,92,.18)" stroke="#e05c5c" stroke-width="1.5"/>
+<text x="255" y="491" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="600">Retour boucle</text>
+</svg>
+    </div>
+  </div>
+
+  <div class="tp-body">
+
+    <div class="part">
+      <div class="part-label">Partie 1 — Découverte du produit</div>
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q1</span>
+          <span class="q-text"><span class="q-verb">Expliquer</span> le principe physique du capteur à ultrason.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse — Document officiel</div>
+          <div class="ans-text">
+            <p>Le capteur utilise la <strong>mesure du temps de transmission d'une onde ultrasonore dans l'air</strong>.</p>
+            <ul>
+              <li>Le capteur émet une onde sonore à haute fréquence (ultrasons).</li>
+              <li>Cette onde est renvoyée par l'obstacle (écho).</li>
+              <li>En mesurant le temps écoulé entre l'émission et la réception, et en connaissant la vitesse du son (≈ 340 m/s), le microcontrôleur calcule la distance :</li>
+            </ul>
+            <div class="ans-code">distance (cm) = (durée_impulsion × 0,034) / 2</div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q2</span>
+          <span class="q-text"><span class="q-verb">Expliquer</span> ce que la signalisation lumineuse apporte comme aide au conducteur.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse — Document officiel</div>
+          <div class="ans-text">
+            <p>La signalisation lumineuse permet :</p>
+            <ul>
+              <li>Une <strong>indication de distance dans les milieux bruyants</strong>, où le signal sonore serait inaudible.</li>
+              <li>Une aide pour les <strong>personnes malentendantes</strong> qui ne percevraient pas le bip sonore.</li>
+              <li>Une perception intuitive et immédiate : vert = loin, orange = proche, rouge = danger.</li>
+            </ul>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="part">
+      <div class="part-label">Partie 2 — Conception</div>
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q1–Q3</span>
+          <span class="q-text"><span class="q-verb">Compléter</span> l'algorigramme, <span class="q-verb">intégrer</span> les LEDs, <span class="q-verb">modifier</span> et <span class="q-verb">compiler</span> le programme.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse — Programme officiel (extrait)</div>
+          <div class="ans-code"><span class="kw">int</span> buzzer = <span class="num">3</span>;   <span class="kw">int</span> trig = <span class="num">7</span>;    <span class="kw">int</span> echo = <span class="num">6</span>;
+<span class="kw">int</span> LEDRED = <span class="num">9</span>; <span class="kw">int</span> LEDYELLOW = <span class="num">10</span>; <span class="kw">int</span> LEDGREEN = <span class="num">11</span>;
+<span class="kw">long</span> duree_impulsion, distanceincm;
+
+<span class="kw">void</span> loop() {
+  <span class="cmt">// Mesure ultrason</span>
+  digitalWrite(trig, LOW);  delayMicroseconds(<span class="num">2</span>);
+  digitalWrite(trig, HIGH); delayMicroseconds(<span class="num">10</span>);
+  digitalWrite(trig, LOW);
+  duree_impulsion = pulseIn(echo, HIGH);
+  distanceincm = (duree_impulsion * <span class="num">0.034</span>) / <span class="num">2</span>;
+
+  <span class="cmt">// Allumage LEDs selon distance</span>
+  <span class="kw">if</span> (distanceincm <= <span class="num">100</span> && distanceincm > <span class="num">50</span>) {
+    digitalWrite(LEDGREEN, HIGH);
+    digitalWrite(LEDYELLOW, LOW);
+    digitalWrite(LEDRED, LOW);
+  } <span class="kw">else if</span> (distanceincm <= <span class="num">50</span> && distanceincm >= <span class="num">20</span>) {
+    digitalWrite(LEDGREEN, HIGH);
+    digitalWrite(LEDYELLOW, HIGH);
+    digitalWrite(LEDRED, LOW);
+  } <span class="kw">else if</span> (distanceincm < <span class="num">20</span>) {
+    digitalWrite(LEDGREEN, HIGH);
+    digitalWrite(LEDYELLOW, HIGH);
+    digitalWrite(LEDRED, HIGH);
+  } <span class="kw">else</span> {
+    digitalWrite(LEDGREEN, LOW);
+    digitalWrite(LEDYELLOW, LOW);
+    digitalWrite(LEDRED, LOW);
+  }
+}</div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="part">
+      <div class="part-label">Partie 3 — Simulation</div>
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q1–Q3</span>
+          <span class="q-text"><span class="q-verb">Proposer</span> un protocole de simulation, <span class="q-verb">mettre en œuvre</span> et <span class="q-verb">conclure</span>.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse — Document officiel</div>
+          <div class="ans-text">
+            <p><strong>Protocole :</strong> Dans le simulateur (TinkerCAD), régler le curseur de distance du capteur SR04 à différentes valeurs :</p>
+            <ul>
+              <li>dist = 120 cm → aucune LED allumée ✓</li>
+              <li>dist = 70 cm → LED verte seule ✓</li>
+              <li>dist = 35 cm → LED verte + orange ✓</li>
+              <li>dist = 10 cm → LED verte + orange + rouge ✓</li>
+            </ul>
+            <p><strong>Conclusion :</strong> La simulation valide que le programme produit le comportement attendu par le cahier des charges.</p>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="part">
+      <div class="part-label">Partie 4 — Expérimentation</div>
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q1–Q3</span>
+          <span class="q-text"><span class="q-verb">Câbler</span> les LED, <span class="q-verb">tester</span> et <span class="q-verb">conclure</span>.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse — Document officiel</div>
+          <div class="ans-text">
+            <p><strong>Câblage :</strong> Selon le tableau d'affectation des broches : LEDGREEN → D11, LEDYELLOW → D10, LEDRED → D9, chacune avec une résistance série.</p>
+            <p><strong>Protocole d'essai :</strong> Approcher un objet progressivement devant le capteur et vérifier que les LED s'allument aux seuils 100 cm, 50 cm et 20 cm.</p>
+            <p><strong>Conclusion :</strong> La solution répond à la problématique : la signalisation visuelle complète le signal acoustique et informe le conducteur de la distance à l'obstacle de manière intuitive et fiable.</p>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<!-- ══════════ SIN12 ══════════ -->
+<article class="tp-card" id="sin12" style="--card-color:var(--sin12)">
+  <div class="tp-header">
+    <div class="tp-code">SIN12</div>
+    <div class="tp-meta">
+      <h2>Éclairage Intelligent</h2>
+      <p>Réguler l'éclairage artificiel en fonction de la luminosité naturelle et de la présence humaine.</p>
+      <span class="source-tag source-doc">✓ Programme Arduino officiel</span>
+    </div>
+  </div>
+
+  <!-- ── ORGANIGRAMME SIN12 ── -->
+  <div class="flowchart-section">
+    <div class="flowchart-title">Organigramme de fonctionnement</div>
+    <div class="flowchart-wrap">
+<svg viewBox="0 0 600 460" xmlns="http://www.w3.org/2000/svg" width="600" style="font-family:'Outfit',sans-serif">
+<defs>
+  <marker id="a12" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#3fb5a8"/></marker>
+</defs>
+<!-- START -->
+<rect x="195" y="12" width="170" height="34" rx="17" fill="rgba(63,181,168,.18)" stroke="#3fb5a8" stroke-width="1.5"/>
+<text x="280" y="34" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="600">Début boucle</text>
+<!-- arr -->
+<line x1="280" y1="46" x2="280" y2="70" stroke="#3fb5a8" stroke-width="1.5" marker-end="url(#a12)"/>
+<!-- Lire PIR -->
+<rect x="165" y="70" width="230" height="36" rx="5" fill="rgba(63,181,168,.08)" stroke="#3fb5a8" stroke-width="1.5"/>
+<text x="280" y="93" text-anchor="middle" fill="#e6edf3" font-size="12">Lire capteur PIR (présence)</text>
+<!-- arr -->
+<line x1="280" y1="106" x2="280" y2="132" stroke="#3fb5a8" stroke-width="1.5" marker-end="url(#a12)"/>
+
+<!-- Diamond: Présence? -->
+<polygon points="280,132 390,167 280,202 170,167" fill="rgba(63,181,168,.13)" stroke="#3fb5a8" stroke-width="1.5"/>
+<text x="280" y="163" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="500">Présence</text>
+<text x="280" y="178" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="500">détectée ?</text>
+
+<!-- Non → left -->
+<line x1="170" y1="167" x2="90" y2="167" stroke="#3fb5a8" stroke-width="1.5" marker-end="url(#a12)"/>
+<text x="115" y="160" fill="#3fb5a8" font-size="11">Non</text>
+<!-- Absent box -->
+<rect x="10" y="149" width="80" height="36" rx="5" fill="rgba(63,181,168,.08)" stroke="#3fb5a8" stroke-width="1.5"/>
+<text x="50" y="164" text-anchor="middle" fill="#e6edf3" font-size="10">Absent</text>
+<text x="50" y="177" text-anchor="middle" fill="#e6edf3" font-size="10">&gt; 5 s ?</text>
+<!-- Oui éteindre -->
+<line x1="50" y1="185" x2="50" y2="210" stroke="#3fb5a8" stroke-width="1.5" marker-end="url(#a12)"/>
+<text x="38" y="205" fill="#3fb5a8" font-size="10">Oui</text>
+<rect x="10" y="210" width="80" height="36" rx="5" fill="rgba(63,181,168,.08)" stroke="#3fb5a8" stroke-width="1.5"/>
+<text x="50" y="229" text-anchor="middle" fill="#8b949e" font-size="11">Éteindre</text>
+<text x="50" y="242" text-anchor="middle" fill="#8b949e" font-size="10">LED</text>
+
+<!-- Oui → down -->
+<text x="294" y="218" fill="#3fb5a8" font-size="11">Oui</text>
+<line x1="280" y1="202" x2="280" y2="228" stroke="#3fb5a8" stroke-width="1.5" marker-end="url(#a12)"/>
+<!-- Lire LDR -->
+<rect x="165" y="228" width="230" height="36" rx="5" fill="rgba(63,181,168,.08)" stroke="#3fb5a8" stroke-width="1.5"/>
+<text x="280" y="247" text-anchor="middle" fill="#e6edf3" font-size="12">Lire photorésistance (LDR)</text>
+<text x="280" y="260" text-anchor="middle" fill="#8b949e" font-size="10">analogRead(A0) → lux</text>
+<!-- arr -->
+<line x1="280" y1="264" x2="280" y2="292" stroke="#3fb5a8" stroke-width="1.5" marker-end="url(#a12)"/>
+
+<!-- Diamond: Lux < 300? -->
+<polygon points="280,292 390,328 280,364 170,328" fill="rgba(63,181,168,.13)" stroke="#3fb5a8" stroke-width="1.5"/>
+<text x="280" y="323" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="500">Lux &lt; 300 ?</text>
+<text x="280" y="339" text-anchor="middle" fill="#8b949e" font-size="10">(seuil cahier des charges)</text>
+
+<!-- Oui → left : Allumer -->
+<line x1="170" y1="328" x2="90" y2="328" stroke="#3fb5a8" stroke-width="1.5" marker-end="url(#a12)"/>
+<text x="112" y="320" fill="#3fb5a8" font-size="11">Oui</text>
+<rect x="10" y="310" width="80" height="36" rx="5" fill="rgba(63,181,168,.12)" stroke="#3fb5a8" stroke-width="1.5"/>
+<text x="50" y="325" text-anchor="middle" fill="#e6edf3" font-size="10">Allumer LED</text>
+<text x="50" y="338" text-anchor="middle" fill="#3fb5a8" font-size="10">PWM ∝ lux</text>
+
+<!-- Non → right : Éteindre -->
+<line x1="390" y1="328" x2="460" y2="328" stroke="#3fb5a8" stroke-width="1.5" marker-end="url(#a12)"/>
+<text x="404" y="320" fill="#3fb5a8" font-size="11">Non</text>
+<rect x="460" y="310" width="100" height="36" rx="5" fill="rgba(63,181,168,.08)" stroke="#3fb5a8" stroke-width="1.5"/>
+<text x="510" y="329" text-anchor="middle" fill="#8b949e" font-size="11">Éteindre LED</text>
+<text x="510" y="342" text-anchor="middle" fill="#8b949e" font-size="10">assez de lumière</text>
+
+<!-- Arrow down from diamond -->
+<line x1="280" y1="364" x2="280" y2="390" stroke="#3fb5a8" stroke-width="1.5" marker-end="url(#a12)"/>
+<!-- END -->
+<rect x="195" y="390" width="170" height="34" rx="17" fill="rgba(63,181,168,.18)" stroke="#3fb5a8" stroke-width="1.5"/>
+<text x="280" y="412" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="600">Retour boucle</text>
+</svg>
+    </div>
+  </div>
+
+  <div class="tp-body">
+
+    <div class="part">
+      <div class="part-label">Partie 1 — Découverte du produit</div>
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q1</span>
+          <span class="q-text"><span class="q-verb">Expliquer</span> ce qui se passe si la lumière est à 100 % alors qu'il y a assez de lumière naturelle.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse</div>
+          <div class="ans-text">
+            <p>Si l'éclairage artificiel reste allumé à 100 % alors que la lumière naturelle est suffisante, cela entraîne un <strong>gaspillage d'énergie inutile</strong>. Le niveau d'éclairement total (naturel + artificiel) dépasse largement les 300 lux nécessaires au niveau des tables, ce qui n'apporte aucun confort supplémentaire et augmente inutilement la consommation électrique.</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q2</span>
+          <span class="q-text"><span class="q-verb">Indiquer</span> les valeurs minimale et maximale à mesurer pour la luminosité.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse</div>
+          <div class="ans-text">
+            <ul>
+              <li><strong>Valeur minimale :</strong> 0 lux (obscurité totale, nuit).</li>
+              <li><strong>Valeur maximale :</strong> 300 lux (seuil d'éclairement requis au niveau des tables selon le cahier des charges). Au-delà, l'éclairage artificiel n'est pas nécessaire.</li>
+            </ul>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="part">
+      <div class="part-label">Partie 2 — Conception</div>
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q1</span>
+          <span class="q-text"><span class="q-verb">Choisir</span> et <span class="q-verb">justifier</span> le capteur de luminosité adapté.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse</div>
+          <div class="ans-text">
+            <p>On choisit le <strong>capteur à photorésistance Grove (LDR)</strong>.</p>
+            <p><strong>Justification :</strong> Il délivre une tension analogique directement exploitable par une entrée analogique de l'Arduino (analogRead). Sa plage de résistance (200 Ω en extérieur à 8 kΩ dans l'obscurité) couvre bien la plage 0–300 lux. Il est compatible 5V et simple à intégrer sans bibliothèque I2C. La résolution 8 bits est respectée via le CAN 10 bits de l'Arduino.</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q2–Q4</span>
+          <span class="q-text"><span class="q-verb">Compléter</span> le programme et le <span class="q-verb">compiler</span>.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse — Programme officiel complet</div>
+          <div class="ans-code"><span class="kw">const int</span> pinPIR = <span class="num">4</span>;          <span class="cmt">// Capteur de présence</span>
+<span class="kw">const int</span> pinLED = <span class="num">3</span>;          <span class="cmt">// PWM vers la LED</span>
+<span class="kw">const int</span> pinLDR = A0;         <span class="cmt">// Capteur de lumière (LDR)</span>
+<span class="kw">const int</span> seuilLux = <span class="num">300</span>;      <span class="cmt">// Seuil en lux</span>
+<span class="kw">const int</span> seuilAbsence = <span class="num">5000</span>; <span class="cmt">// 5 secondes</span>
+
+unsigned <span class="kw">long</span> T_dernierMouvement = <span class="num">0</span>;
+bool lumiereAllumee = false, presence = false;
+
+<span class="kw">void</span> loop() {
+  <span class="kw">int</span> presence_detectee = digitalRead(pinPIR);
+  <span class="kw">if</span> (presence_detectee == HIGH) {
+    T_dernierMouvement = millis();
+    presence = true;
+  } <span class="kw">else</span> {
+    <span class="kw">if</span> (lumiereAllumee && (millis() - T_dernierMouvement > seuilAbsence)) {
+      analogWrite(pinLED, <span class="num">0</span>);
+      presence = false; lumiereAllumee = false;
+    }
+  }
+  <span class="kw">if</span> (presence) reguler_luminosite();
+  delay(<span class="num">100</span>);
+}
+
+<span class="kw">void</span> reguler_luminosite() {
+  <span class="kw">int</span> valeurLDR = analogRead(pinLDR);         <span class="cmt">// 0–1023</span>
+  <span class="kw">int</span> lux = map(valeurLDR, <span class="num">0</span>, <span class="num">1023</span>, <span class="num">0</span>, <span class="num">1000</span>); <span class="cmt">// Conversion</span>
+  <span class="kw">if</span> (lux < seuilLux) {
+    <span class="kw">int</span> pwm = map(lux, <span class="num">0</span>, seuilLux, <span class="num">255</span>, <span class="num">0</span>); <span class="cmt">// + sombre → + fort</span>
+    analogWrite(pinLED, pwm);
+    lumiereAllumee = true;
+  } <span class="kw">else</span> {
+    analogWrite(pinLED, <span class="num">0</span>); <span class="cmt">// Assez de lumière naturelle</span>
+    lumiereAllumee = false;
+  }
+}</div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="part">
+      <div class="part-label">Partie 3 — Simulation</div>
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q1–Q3</span>
+          <span class="q-text"><span class="q-verb">Proposer</span> un protocole de simulation et <span class="q-verb">interpréter</span>.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse</div>
+          <div class="ans-text">
+            <p><strong>Protocole TinkerCAD :</strong></p>
+            <ul>
+              <li>Ajouter la photorésistance en pont diviseur avec 10 kΩ, reliée à A0.</li>
+              <li>Simuler un mouvement PIR (passer HIGH sur la broche 4).</li>
+              <li>Faire varier la résistance LDR de 8 kΩ (obscurité) à 200 Ω (plein jour).</li>
+            </ul>
+            <p><strong>Résultats attendus :</strong> En obscurité → LED allumée avec PWM élevé. En pleine lumière → LED éteinte. <strong>La simulation valide la solution.</strong></p>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="part">
+      <div class="part-label">Partie 4 — Expérimentation</div>
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q1–Q3</span>
+          <span class="q-text"><span class="q-verb">Câbler</span>, <span class="q-verb">proposer</span> un protocole et <span class="q-verb">conclure</span>.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse</div>
+          <div class="ans-text">
+            <p><strong>Protocole expérimental :</strong> Brancher le capteur Grove LDR sur le Shield Base (port A0), la LED Grove sur le port D3. Mesurer la luminosité réelle avec le luxmètre. Couvrir progressivement le capteur (diminuer la lumière) et observer l'allumage de la LED. Vérifier que la LED s'éteint quand le luxmètre indique ≥ 300 lux.</p>
+            <p><strong>Conclusion :</strong> Le système s'adapte automatiquement à la luminosité ambiante et économise de l'énergie quand la lumière naturelle est suffisante.</p>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<!-- ══════════ SIN20 ══════════ -->
+<article class="tp-card" id="sin20" style="--card-color:var(--sin20)">
+  <div class="tp-header">
+    <div class="tp-code">SIN20</div>
+    <div class="tp-meta">
+      <h2>Parking Intelligent</h2>
+      <p>Acquisition d'un code de réservation à 4 chiffres via un clavier matricé pour ouvrir la barrière du parking.</p>
+      <span class="source-tag source-ai">Réponses rédigées — IA</span>
+    </div>
+  </div>
+
+  <!-- ── ORGANIGRAMME SIN20 ── -->
+  <div class="flowchart-section">
+    <div class="flowchart-title">Organigramme de fonctionnement</div>
+    <div class="flowchart-wrap">
+<svg viewBox="0 0 600 520" xmlns="http://www.w3.org/2000/svg" width="600" style="font-family:'Outfit',sans-serif">
+<defs>
+  <marker id="a20" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#7c6af5"/></marker>
+</defs>
+<!-- START -->
+<rect x="190" y="12" width="180" height="34" rx="17" fill="rgba(124,106,245,.18)" stroke="#7c6af5" stroke-width="1.5"/>
+<text x="280" y="34" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="600">Début</text>
+<!-- arr -->
+<line x1="280" y1="46" x2="280" y2="70" stroke="#7c6af5" stroke-width="1.5" marker-end="url(#a20)"/>
+<!-- Afficher msg -->
+<rect x="160" y="70" width="240" height="36" rx="5" fill="rgba(124,106,245,.08)" stroke="#7c6af5" stroke-width="1.5"/>
+<text x="280" y="89" text-anchor="middle" fill="#e6edf3" font-size="12">Afficher « Entrez votre code »</text>
+<text x="280" y="102" text-anchor="middle" fill="#8b949e" font-size="10">sur écran LCD 16×2</text>
+<!-- arr -->
+<line x1="280" y1="106" x2="280" y2="130" stroke="#7c6af5" stroke-width="1.5" marker-end="url(#a20)"/>
+<!-- Lire touche -->
+<rect x="160" y="130" width="240" height="36" rx="5" fill="rgba(124,106,245,.08)" stroke="#7c6af5" stroke-width="1.5"/>
+<text x="280" y="153" text-anchor="middle" fill="#e6edf3" font-size="12">Lire touche clavier matricé</text>
+<!-- arr -->
+<line x1="280" y1="166" x2="280" y2="193" stroke="#7c6af5" stroke-width="1.5" marker-end="url(#a20)"/>
+
+<!-- Diamond: Touche = V? -->
+<polygon points="280,193 390,228 280,263 170,228" fill="rgba(124,106,245,.13)" stroke="#7c6af5" stroke-width="1.5"/>
+<text x="280" y="224" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="500">Touche = V ?</text>
+<text x="280" y="240" text-anchor="middle" fill="#8b949e" font-size="10">(valider)</text>
+
+<!-- Oui → down -->
+<text x="293" y="278" fill="#7c6af5" font-size="11">Oui</text>
+<line x1="280" y1="263" x2="280" y2="290" stroke="#7c6af5" stroke-width="1.5" marker-end="url(#a20)"/>
+<!-- Vérifier code -->
+<rect x="160" y="290" width="240" height="36" rx="5" fill="rgba(124,106,245,.08)" stroke="#7c6af5" stroke-width="1.5"/>
+<text x="280" y="313" text-anchor="middle" fill="#e6edf3" font-size="12">Vérifier code dans la base</text>
+<!-- arr -->
+<line x1="280" y1="326" x2="280" y2="353" stroke="#7c6af5" stroke-width="1.5" marker-end="url(#a20)"/>
+
+<!-- Diamond: Code valide? -->
+<polygon points="280,353 390,388 280,423 170,388" fill="rgba(124,106,245,.13)" stroke="#7c6af5" stroke-width="1.5"/>
+<text x="280" y="383" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="500">Code valide ?</text>
+
+<!-- Oui → right : Ouvrir -->
+<line x1="390" y1="388" x2="445" y2="388" stroke="#7c6af5" stroke-width="1.5" marker-end="url(#a20)"/>
+<text x="405" y="380" fill="#7c6af5" font-size="11">Oui</text>
+<rect x="445" y="360" width="130" height="56" rx="5" fill="rgba(124,106,245,.12)" stroke="#7c6af5" stroke-width="1.5"/>
+<text x="510" y="380" text-anchor="middle" fill="#e6edf3" font-size="11">Afficher place</text>
+<text x="510" y="394" text-anchor="middle" fill="#e6edf3" font-size="11">(étage + numéro)</text>
+<text x="510" y="408" text-anchor="middle" fill="#7c6af5" font-size="11">Ouvrir barrière</text>
+
+<!-- Non → left : Erreur -->
+<line x1="170" y1="388" x2="100" y2="388" stroke="#7c6af5" stroke-width="1.5" marker-end="url(#a20)"/>
+<text x="115" y="380" fill="#7c6af5" font-size="11">Non</text>
+<rect x="20" y="370" width="80" height="36" rx="5" fill="rgba(224,92,92,.12)" stroke="#e05c5c" stroke-width="1.5"/>
+<text x="60" y="386" text-anchor="middle" fill="#e05c5c" font-size="11">Afficher</text>
+<text x="60" y="399" text-anchor="middle" fill="#e05c5c" font-size="11">« Erreur »</text>
+
+<!-- Non branch from first diamond: Touche C? -->
+<line x1="390" y1="228" x2="445" y2="228" stroke="#7c6af5" stroke-width="1.5" marker-end="url(#a20)"/>
+<text x="405" y="220" fill="#7c6af5" font-size="11">Non</text>
+<!-- Diamond: Touche = C? -->
+<polygon points="510,205 580,228 510,251 440,228" fill="rgba(124,106,245,.13)" stroke="#7c6af5" stroke-width="1.5"/>
+<text x="510" y="224" text-anchor="middle" fill="#e6edf3" font-size="11" font-weight="500">Touche</text>
+<text x="510" y="237" text-anchor="middle" fill="#e6edf3" font-size="11" font-weight="500">= C ?</text>
+<!-- Oui up: supprimer -->
+<line x1="510" y1="205" x2="510" y2="172" stroke="#7c6af5" stroke-width="1.5" marker-end="url(#a20)"/>
+<text x="520" y="192" fill="#7c6af5" font-size="11">Oui</text>
+<rect x="447" y="148" width="126" height="36" rx="5" fill="rgba(124,106,245,.08)" stroke="#7c6af5" stroke-width="1.5"/>
+<text x="510" y="163" text-anchor="middle" fill="#e6edf3" font-size="11">Supprimer</text>
+<text x="510" y="176" text-anchor="middle" fill="#e6edf3" font-size="10">dernier chiffre</text>
+<!-- Non down: Ajouter -->
+<line x1="510" y1="251" x2="510" y2="278" stroke="#7c6af5" stroke-width="1.5" marker-end="url(#a20)"/>
+<text x="520" y="270" fill="#7c6af5" font-size="11">Non</text>
+<rect x="447" y="278" width="126" height="36" rx="5" fill="rgba(124,106,245,.08)" stroke="#7c6af5" stroke-width="1.5"/>
+<text x="510" y="297" text-anchor="middle" fill="#e6edf3" font-size="11">Ajouter chiffre</text>
+<text x="510" y="310" text-anchor="middle" fill="#8b949e" font-size="10">au code (max 4)</text>
+
+<!-- END from code valid -->
+<line x1="280" y1="423" x2="280" y2="456" stroke="#7c6af5" stroke-width="1.5" marker-end="url(#a20)"/>
+<rect x="190" y="456" width="180" height="34" rx="17" fill="rgba(124,106,245,.18)" stroke="#7c6af5" stroke-width="1.5"/>
+<text x="280" y="478" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="600">Fin / Retour</text>
+</svg>
+    </div>
+  </div>
+
+  <div class="tp-body">
+
+    <div class="part">
+      <div class="part-label">Partie 1 — Découverte du produit</div>
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q1</span>
+          <span class="q-text"><span class="q-verb">Expliquer</span> pourquoi le code transmis doit être unique.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse</div>
+          <div class="ans-text">
+            <p>Le code doit être unique car il permet d'<strong>identifier de façon certaine chaque réservation</strong>. Si deux utilisateurs avaient le même code, le système ne pourrait pas déterminer à quelle réservation (et donc quelle place) le code correspond. L'unicité garantit que chaque automobiliste accède uniquement à la place qui lui a été attribuée.</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q2</span>
+          <span class="q-text"><span class="q-verb">Justifier</span> que le nombre de codes est suffisant par rapport aux places.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse</div>
+          <div class="ans-text">
+            <p>Un code à 4 chiffres (0 à 9) offre <strong>10⁴ = 10 000 combinaisons possibles</strong>.</p>
+            <p>Le parking comporte 3 niveaux × 132 places = <strong>396 places</strong>.</p>
+            <p>10 000 >> 396, donc le nombre de codes disponibles est largement suffisant pour couvrir toutes les réservations simultanées, même avec une rotation quotidienne des codes.</p>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="part">
+      <div class="part-label">Partie 2 — Conception</div>
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q1</span>
+          <span class="q-text"><span class="q-verb">Expliquer</span> l'avantage du clavier matricé face à 12 boutons-poussoirs.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse</div>
+          <div class="ans-text">
+            <p>Un clavier matricé 12 touches ne nécessite que <strong>7 broches</strong> (4 lignes + 3 colonnes) au lieu de 12 broches pour 12 boutons indépendants. Cela réduit le nombre de connexions au microcontrôleur, libère des broches pour d'autres usages, et simplifie le câblage.</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q2</span>
+          <span class="q-text"><span class="q-verb">Expliquer</span> la nécessité d'une résistance de pull-up sur chaque colonne.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse</div>
+          <div class="ans-text">
+            <p>Sans résistance de pull-up, l'état de la broche colonne est <strong>flottant</strong> (indéterminé) quand aucune touche n'est pressée. La résistance de pull-up maintient la broche à l'état logique <strong>HIGH (1)</strong> par défaut. Quand une touche est pressée et qu'une ligne est mise à LOW (0), la broche colonne bascule à LOW, ce qui est alors détecté comme une touche enfoncée.</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q3–Q4</span>
+          <span class="q-text"><span class="q-verb">Compléter</span> SimuClavierProg1, Prog2 et Prog3.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse — Prog3 (toutes les touches, boucle for)</div>
+          <div class="ans-code"><span class="cmt">// Prog3 : détection de toutes les touches avec boucle for</span>
+<span class="kw">void</span> loop() {
+  <span class="kw">for</span> (<span class="kw">int</span> ligne = <span class="num">0</span>; ligne < NUM_ROWS; ligne++) {
+    <span class="cmt">// Mettre la ligne courante à LOW</span>
+    digitalWrite(rowPins[ligne], LOW);
+    <span class="kw">for</span> (<span class="kw">int</span> col = <span class="num">0</span>; col < NUM_COLS; col++) {
+      <span class="kw">if</span> (digitalRead(colPins[col]) == LOW) {
+        Serial.print(<span class="str">"Touche : "</span>);
+        Serial.println(keys[ligne][col]);
+        delay(<span class="num">200</span>); <span class="cmt">// Anti-rebond</span>
+      }
+    }
+    <span class="cmt">// Remettre la ligne à HIGH</span>
+    digitalWrite(rowPins[ligne], HIGH);
+  }
+}</div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="part">
+      <div class="part-label">Partie 3 — Simulation</div>
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q1–Q3</span>
+          <span class="q-text"><span class="q-verb">Définir</span> des codes de test, <span class="q-verb">tester</span> et <span class="q-verb">conclure</span>.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse</div>
+          <div class="ans-text">
+            <p><strong>Codes de test à insérer dans RESERVATION_DATA :</strong></p>
+            <ul>
+              <li>Code "1234" → étage -1, place 12 (code valide)</li>
+              <li>Code "5678" → étage -2, place 25 (code valide)</li>
+              <li>Code "0000" → code inexistant (doit afficher "code erroné")</li>
+            </ul>
+            <p><strong>Conclusion :</strong> La simulation valide que la saisie d'un code correct affiche l'emplacement de la place, et qu'un code incorrect affiche le message d'erreur.</p>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="part">
+      <div class="part-label">Partie 4 — Expérimentation</div>
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q1–Q3</span>
+          <span class="q-text"><span class="q-verb">Proposer</span> un protocole, <span class="q-verb">câbler</span> et <span class="q-verb">conclure</span>.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse</div>
+          <div class="ans-text">
+            <p><strong>Protocole :</strong> Saisir un code valide → vérifier que l'écran LCD affiche le niveau et la place, et que le servomoteur simule l'ouverture de la barrière. Saisir un code invalide → vérifier l'affichage du message d'erreur. Tester aussi la touche C (correction) et V (validation).</p>
+            <p><strong>Conclusion :</strong> La solution permet bien l'identification de l'automobiliste par son code unique, l'affichage de sa place, et l'ouverture de la barrière. Le système répond à la problématique du parking intelligent.</p>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<!-- ══════════ SIN31 ══════════ -->
+<article class="tp-card" id="sin31" style="--card-color:var(--sin31)">
+  <div class="tp-header">
+    <div class="tp-code">SIN31</div>
+    <div class="tp-meta">
+      <h2>Candélabre pour éclairage public</h2>
+      <p>Concevoir un système de pilotage intelligent intégrant un capteur PIR et une photorésistance.</p>
+      <span class="source-tag source-doc">✓ Correction officielle</span>
+    </div>
+  </div>
+
+  <!-- ── ORGANIGRAMME SIN31 ── -->
+  <div class="flowchart-section">
+    <div class="flowchart-title">Organigramme de fonctionnement</div>
+    <div class="flowchart-wrap">
+<svg viewBox="0 0 520 490" xmlns="http://www.w3.org/2000/svg" width="520" style="font-family:'Outfit',sans-serif">
+<defs>
+  <marker id="a31" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#5ca6e0"/></marker>
+</defs>
+<!-- START -->
+<rect x="185" y="12" width="150" height="34" rx="17" fill="rgba(92,166,224,.18)" stroke="#5ca6e0" stroke-width="1.5"/>
+<text x="260" y="34" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="600">Début</text>
+<!-- arr -->
+<line x1="260" y1="46" x2="260" y2="70" stroke="#5ca6e0" stroke-width="1.5" marker-end="url(#a31)"/>
+<!-- Lire PIR -->
+<rect x="150" y="70" width="220" height="36" rx="5" fill="rgba(92,166,224,.08)" stroke="#5ca6e0" stroke-width="1.5"/>
+<text x="260" y="89" text-anchor="middle" fill="#e6edf3" font-size="12">Lire capteur PIR</text>
+<text x="260" y="102" text-anchor="middle" fill="#8b949e" font-size="10">digitalRead(broche 2)</text>
+<!-- arr -->
+<line x1="260" y1="106" x2="260" y2="133" stroke="#5ca6e0" stroke-width="1.5" marker-end="url(#a31)"/>
+
+<!-- Diamond: Mouvement? -->
+<polygon points="260,133 370,168 260,203 150,168" fill="rgba(92,166,224,.13)" stroke="#5ca6e0" stroke-width="1.5"/>
+<text x="260" y="164" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="500">Mouvement</text>
+<text x="260" y="179" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="500">détecté ?</text>
+
+<!-- Non → right: Éteindre -->
+<line x1="370" y1="168" x2="420" y2="168" stroke="#5ca6e0" stroke-width="1.5" marker-end="url(#a31)"/>
+<text x="380" y="160" fill="#5ca6e0" font-size="11">Non</text>
+<rect x="420" y="150" width="90" height="36" rx="5" fill="rgba(92,166,224,.08)" stroke="#5ca6e0" stroke-width="1.5"/>
+<text x="465" y="169" text-anchor="middle" fill="#8b949e" font-size="11">Éteindre</text>
+<text x="465" y="182" text-anchor="middle" fill="#8b949e" font-size="10">candélabre</text>
+<!-- Loop back arrow from Éteindre top -->
+<line x1="465" y1="150" x2="465" y2="46" stroke="#5ca6e0" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="465" y1="46" x2="340" y2="46" stroke="#5ca6e0" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#a31)"/>
+
+<!-- Oui → down -->
+<text x="248" y="220" fill="#5ca6e0" font-size="11">Oui</text>
+<line x1="260" y1="203" x2="260" y2="230" stroke="#5ca6e0" stroke-width="1.5" marker-end="url(#a31)"/>
+<!-- Lire LDR -->
+<rect x="150" y="230" width="220" height="36" rx="5" fill="rgba(92,166,224,.08)" stroke="#5ca6e0" stroke-width="1.5"/>
+<text x="260" y="249" text-anchor="middle" fill="#e6edf3" font-size="12">Lire photorésistance</text>
+<text x="260" y="262" text-anchor="middle" fill="#8b949e" font-size="10">analogRead(A0) → valPhoto</text>
+<!-- arr -->
+<line x1="260" y1="266" x2="260" y2="294" stroke="#5ca6e0" stroke-width="1.5" marker-end="url(#a31)"/>
+
+<!-- Diamond: Nuit / Lux < seuil? -->
+<polygon points="260,294 375,332 260,370 145,332" fill="rgba(92,166,224,.13)" stroke="#5ca6e0" stroke-width="1.5"/>
+<text x="260" y="326" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="500">Lux &lt; seuil ?</text>
+<text x="260" y="341" text-anchor="middle" fill="#8b949e" font-size="10">(nuit / obscurité)</text>
+
+<!-- Non → right: Éteindre -->
+<line x1="375" y1="332" x2="420" y2="332" stroke="#5ca6e0" stroke-width="1.5" marker-end="url(#a31)"/>
+<text x="385" y="324" fill="#5ca6e0" font-size="11">Non</text>
+<rect x="420" y="314" width="90" height="36" rx="5" fill="rgba(92,166,224,.08)" stroke="#5ca6e0" stroke-width="1.5"/>
+<text x="465" y="333" text-anchor="middle" fill="#8b949e" font-size="11">Éteindre</text>
+<text x="465" y="346" text-anchor="middle" fill="#8b949e" font-size="10">pas la nuit</text>
+
+<!-- Oui → down: Allumer -->
+<text x="248" y="386" fill="#5ca6e0" font-size="11">Oui</text>
+<line x1="260" y1="370" x2="260" y2="397" stroke="#5ca6e0" stroke-width="1.5" marker-end="url(#a31)"/>
+<!-- Allumer 30s -->
+<rect x="150" y="397" width="220" height="42" rx="5" fill="rgba(92,166,224,.15)" stroke="#5ca6e0" stroke-width="1.5"/>
+<text x="260" y="414" text-anchor="middle" fill="#e6edf3" font-size="12">Allumer candélabre</text>
+<text x="260" y="429" text-anchor="middle" fill="#5ca6e0" font-size="11">⏱ pendant 30 secondes</text>
+<!-- arr -->
+<line x1="260" y1="439" x2="260" y2="459" stroke="#5ca6e0" stroke-width="1.5" marker-end="url(#a31)"/>
+<!-- END -->
+<rect x="185" y="459" width="150" height="32" rx="16" fill="rgba(92,166,224,.18)" stroke="#5ca6e0" stroke-width="1.5"/>
+<text x="260" y="480" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="600">Retour / Fin</text>
+</svg>
+    </div>
+  </div>
+
+  <div class="tp-body">
+
+    <!-- PARTIE 1 -->
+    <div class="part">
+      <div class="part-label">Partie 1 — Découverte du produit</div>
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q1</span>
+          <span class="q-text"><span class="q-verb">Rechercher</span> la finalité du projet à partir du descriptif de la problématique.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse — Correction officielle</div>
+          <div class="ans-text">
+            <p>La finalité du projet est de <strong>concevoir un candélabre d'éclairage public intelligent</strong>. Trois objectifs principaux sont visés :</p>
+            <ul>
+              <li>Fournir un <strong>éclairage efficace</strong>.</li>
+              <li>Limiter la <strong>consommation énergétique</strong>.</li>
+              <li>Limiter la <strong>pollution lumineuse</strong>.</li>
+            </ul>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- PARTIE 2 -->
+    <div class="part">
+      <div class="part-label">Partie 2 — Simulation (TinkerCAD)</div>
+
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q1</span>
+          <span class="q-text"><span class="q-verb">Appliquer</span> le protocole PIR et <span class="q-verb">relever</span> les valeurs du signal.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse — Correction officielle</div>
+          <div class="ans-text">
+            <ul>
+              <li><strong>Mouvement détecté :</strong> signal OUT = <strong>5 V</strong> (niveau logique HIGH)</li>
+              <li><strong>Aucun mouvement :</strong> signal OUT = <strong>quelques µV ≈ 0 V</strong> (niveau logique LOW)</li>
+            </ul>
+            <p>Le capteur PIR est un capteur logique TOR (Tout Ou Rien) — sa sortie est soit 0 V soit 5 V.</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q2–Q3</span>
+          <span class="q-text"><span class="q-verb">Relever</span> les 3 valeurs de résistance LDR, puis courant et tension (alimentation 5 V).</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse — Valeurs officielles (TinkerCAD)</div>
+          <div class="ans-text">
+            <p style="margin-bottom:10px"><strong>Tableau 1 — Résistance LDR selon la luminosité :</strong></p>
+            <table style="width:100%;border-collapse:collapse;font-size:.82rem;margin-bottom:14px">
+              <thead><tr style="background:rgba(92,166,224,.12);color:#5ca6e0">
+                <th style="padding:8px 10px;border:1px solid #21262d;text-align:left"></th>
+                <th style="padding:8px 10px;border:1px solid #21262d;text-align:center">Lum. minimale</th>
+                <th style="padding:8px 10px;border:1px solid #21262d;text-align:center">Lum. moyenne</th>
+                <th style="padding:8px 10px;border:1px solid #21262d;text-align:center">Lum. maximale</th>
+              </tr></thead>
+              <tbody>
+                <tr>
+                  <td style="padding:7px 10px;border:1px solid #21262d;font-weight:500">Résistance LDR</td>
+                  <td style="padding:7px 10px;border:1px solid #21262d;text-align:center;color:#e6edf3"><strong>180 kΩ</strong></td>
+                  <td style="padding:7px 10px;border:1px solid #21262d;text-align:center;color:#e6edf3"><strong>912 Ω</strong></td>
+                  <td style="padding:7px 10px;border:1px solid #21262d;text-align:center;color:#e6edf3"><strong>506 Ω</strong></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p style="margin-bottom:10px"><strong>Tableau 2 — Courant et tension aux bornes (U<sub>alim</sub> = 5 V, R<sub>série</sub> = 1 kΩ) :</strong></p>
+            <table style="width:100%;border-collapse:collapse;font-size:.82rem">
+              <thead><tr style="background:rgba(92,166,224,.12);color:#5ca6e0">
+                <th style="padding:8px 10px;border:1px solid #21262d;text-align:left"></th>
+                <th style="padding:8px 10px;border:1px solid #21262d;text-align:center">Lum. minimale</th>
+                <th style="padding:8px 10px;border:1px solid #21262d;text-align:center">Lum. moyenne</th>
+                <th style="padding:8px 10px;border:1px solid #21262d;text-align:center">Lum. maximale</th>
+              </tr></thead>
+              <tbody>
+                <tr>
+                  <td style="padding:7px 10px;border:1px solid #21262d;font-weight:500">Courant I</td>
+                  <td style="padding:7px 10px;border:1px solid #21262d;text-align:center;color:#e6edf3"><strong>27,7 µA</strong></td>
+                  <td style="padding:7px 10px;border:1px solid #21262d;text-align:center;color:#e6edf3"><strong>2,61 mA</strong></td>
+                  <td style="padding:7px 10px;border:1px solid #21262d;text-align:center;color:#e6edf3"><strong>3,32 mA</strong></td>
+                </tr>
+                <tr>
+                  <td style="padding:7px 10px;border:1px solid #21262d;font-weight:500">Tension U</td>
+                  <td style="padding:7px 10px;border:1px solid #21262d;text-align:center;color:#e6edf3"><strong>4,97 V</strong></td>
+                  <td style="padding:7px 10px;border:1px solid #21262d;text-align:center;color:#e6edf3"><strong>2,39 V</strong></td>
+                  <td style="padding:7px 10px;border:1px solid #21262d;text-align:center;color:#e6edf3"><strong>1,68 V</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q4</span>
+          <span class="q-text"><span class="q-verb">Vérifier</span> que la loi d'Ohm est bien respectée.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse — Correction officielle</div>
+          <div class="ans-text">
+            <p>Loi d'Ohm : <strong>U = R × I</strong></p>
+            <ul style="margin-top:8px;line-height:1.9">
+              <li>Lum. min. : 2,27×10⁻⁵ × 180×10³ = <strong>4,98 V ≈ 4,97 V</strong> ✓</li>
+              <li>Lum. moy. : 2,61×10⁻³ × 912 = <strong>2,38 V ≈ 2,39 V</strong> ✓</li>
+              <li>Lum. max. : 3,32×10⁻³ × 506 = <strong>1,68 V</strong> ✓</li>
+            </ul>
+            <p style="margin-top:10px;color:#3fb950;font-weight:500">⇒ La loi d'Ohm est vérifiée dans les trois cas.</p>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- PARTIE 3 -->
+    <div class="part">
+      <div class="part-label">Partie 3 — Conception</div>
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q1–Q3</span>
+          <span class="q-text"><span class="q-verb">Brancher</span> PIR + photorésistance, et <span class="q-verb">modifier</span> le programme pour n'allumer qu'à luminosité minimale.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Programme final — Correction officielle</div>
+          <div class="ans-text" style="margin-bottom:10px">
+            <p>Broche <strong>2</strong> (entrée) → PIR &nbsp;|&nbsp; Broche <strong>9</strong> (sortie) → DEL (candélabre) &nbsp;|&nbsp; Broche <strong>A0</strong> (entrée analogique) → photorésistance</p>
+            <p style="margin-top:6px">Condition d'allumage : mouvement détecté <strong>ET</strong> valPhoto &lt; 100 (luminosité minimale — nuit)</p>
+          </div>
+          <div class="ans-code"><span class="cmt">// Allumage d'une DEL par détection de mouvement et lumière faible</span>
+
+<span class="kw">int</span> valPhot = <span class="num">0</span>;
+
+<span class="kw">void</span> setup() {
+  pinMode(<span class="num">9</span>,  OUTPUT); <span class="cmt">// Sortie DEL (candélabre)</span>
+  pinMode(<span class="num">2</span>,  INPUT);  <span class="cmt">// Entrée capteur PIR</span>
+  pinMode(A0, INPUT);  <span class="cmt">// Entrée photorésistance</span>
+}
+
+<span class="kw">void</span> loop() {
+  valPhot = analogRead(A0); <span class="cmt">// Lire la luminosité ambiante</span>
+
+  <span class="cmt">// Allumer si mouvement détecté ET luminosité minimale (nuit)</span>
+  <span class="kw">if</span> (digitalRead(<span class="num">2</span>) == HIGH && valPhot < <span class="num">100</span>) {
+    digitalWrite(<span class="num">9</span>, HIGH); <span class="cmt">// Allumer la DEL</span>
+    delay(<span class="num">30000</span>);           <span class="cmt">// Maintien 30 secondes</span>
+  } <span class="kw">else</span> {
+    digitalWrite(<span class="num">9</span>, LOW);  <span class="cmt">// Éteindre la DEL</span>
+  }
+}</div>
+          <div class="ans-text" style="margin-top:10px;font-size:.8rem;color:var(--muted)">
+            <p>⚠ Le seuil <code>valPhot &lt; 100</code> correspond à la valeur de luminosité minimale relevée lors de la simulation (partie 2). Cette valeur peut être ajustée selon les mesures réelles transmises par le jury.</p>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- PARTIE 4 -->
+    <div class="part">
+      <div class="part-label">Partie 4 — Expérimentation et conclusion</div>
+      <div class="qa-item">
+        <div class="qa-question" onclick="toggle(this)">
+          <span class="q-num">Q1–Q2</span>
+          <span class="q-text"><span class="q-verb">Valider</span> la fonctionnalité et <span class="q-verb">conclure</span> sur l'amélioration apportée.</span>
+          <span class="q-arrow">▼</span>
+        </div>
+        <div class="qa-answer"><div class="qa-answer-inner">
+          <div class="ans-label">Réponse — Correction officielle</div>
+          <div class="ans-text">
+            <p><strong>Démonstration :</strong> Téléverser le programme sur la carte Arduino physique (via Arduino IDE, port COM sélectionné). Couvrir la photorésistance (simuler la nuit) et passer la main devant le PIR → la DEL s'allume 30 s. Laisser la lumière allumée sur la photorésistance (simuler le jour) → la DEL ne s'allume pas même en cas de mouvement.</p>
+            <p style="margin-top:10px"><strong>Conclusion officielle :</strong></p>
+            <p style="margin-top:6px;padding:10px 14px;background:rgba(92,166,224,.08);border-left:3px solid #5ca6e0;border-radius:0 4px 4px 0;font-style:italic;color:#c9d1d9">
+              « La lumière ne s'allume que lorsque cela est nécessaire : éclairage efficace avec moins de consommation énergétique, et moins de pollution lumineuse. »
+            </p>
+            <p style="margin-top:10px">Par rapport à un éclairage à horaires fixes, ce système intelligent allume le candélabre uniquement quand les deux conditions sont réunies (présence d'un usager <strong>et</strong> obscurité suffisante), ce qui évite tout gaspillage d'énergie en journée ou en l'absence de passage.</p>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+</main>
+
+<footer>
+  <span>STI2D · 2I2D · SIN — 5 sujets avec corrections</span>
+  <span>SIN07 · SIN12 · SIN31 : corrections officielles &nbsp;|&nbsp; SIN03 · SIN20 : réponses IA</span>
+</footer>
+
+<script>
+function toggle(btn) {
+  btn.classList.toggle('open');
+  const answer = btn.nextElementSibling;
+  answer.classList.toggle('open');
+}
+</script>
+</body>
+</html>
